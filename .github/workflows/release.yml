@@ -1,0 +1,47 @@
+name: Build and Release Installers
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install dependencies into depends/
+        run: |
+          python -m pip install --upgrade pip
+          pip install --target depends pypresence==4.6.2 tkinterdnd2==0.6.3 pyte==0.8.2 pywinpty==3.0.5 wcwidth==0.9.2
+
+      - name: Build installers with Inno Setup
+        shell: pwsh
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y
+          }
+          & $iscc installer-plugins.iss
+          & $iscc installer-suite.iss
+
+      - name: Upload to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          files: |
+            Output/thonny-vscode-plugins-setup.exe
+            Output/thonny-vscode-suite-setup.exe
+          generate_release_notes: true
