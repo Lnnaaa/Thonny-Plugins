@@ -50,7 +50,7 @@ This installs the plugins from `src/plugins` along with all required dependencie
 ## Building the Installers
 
 The Windows installers are built using [Inno Setup](https://jrsoftware.org/isinfo.php):
-- `installer.iss` → builds `Output/thonny-vscode-plugins-setup.exe`
+- `installer-plugins.iss` → builds `Output/thonny-vscode-plugins-setup.exe`
 - `installer-suite.iss` → builds `Output/thonny-vscode-suite-setup.exe`
 
 ## License

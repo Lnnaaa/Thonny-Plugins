@@ -15,6 +15,10 @@ PrivilegesRequired=lowest
 OutputBaseFilename=thonny-vscode-plugins-setup
 SetupIconFile=logo.ico
 
+
+[Languages]
+Name: "en"; MessagesFile: "compiler:Default.isl"
+Name: "id"; MessagesFile: "compiler:Languages\Indonesian.isl"
 [InstallDelete]
 Type: filesandordirs; Name: "{code:GetPluginDir}\thonnycontrib\suite"
 Type: filesandordirs; Name: "{code:GetPluginDir}\thonnycontrib\autosave"
@@ -30,18 +34,18 @@ Type: filesandordirs; Name: "{code:GetPluginDir}\thonnycontrib\vscode_find"
 Type: filesandordirs; Name: "{code:GetPluginDir}\thonnycontrib\vscode_theme"
 
 [Types]
-Name: "full"; Description: "Install Semua Plugin"
-Name: "custom"; Description: "Pilih Plugin Sendiri"; Flags: iscustom
+Name: "full"; Description: "Install All Plugins"
+Name: "custom"; Description: "Custom Selection"; Flags: iscustom
 
 [Components]
 Name: "vscode_editing"; Description: "VS Code Editing Plugin"; Types: full custom
 Name: "vscode_find"; Description: "VS Code Find Plugin"; Types: full custom
 Name: "vscode_theme"; Description: "VS Code Theme Plugin"; Types: full custom
 Name: "autosave"; Description: "Auto Save Plugin"; Types: full custom
-Name: "discord_rpc"; Description: "Discord RPC Plugin (termasuk pypresence)"; Types: full custom
-Name: "drag_and_drop"; Description: "Drag and Drop Plugin (termasuk tkinterdnd2)"; Types: full custom
+Name: "discord_rpc"; Description: "Discord RPC Plugin (includes pypresence)"; Types: full custom
+Name: "drag_and_drop"; Description: "Drag and Drop Plugin (includes tkinterdnd2)"; Types: full custom
 Name: "minimap_vscode"; Description: "VS Code Minimap Plugin"; Types: full custom
-Name: "shell_vscode"; Description: "VS Code Shell Plugin (khusus CPython 3.14 x64; termasuk dependensi)"; Types: full custom; Check: IsShellSupported
+Name: "shell_vscode"; Description: "VS Code Shell Plugin (CPython 3.14 x64 only; includes dependencies)"; Types: full custom; Check: IsShellSupported
 Name: "thonny_linter"; Description: "Thonny Realtime Linter Plugin"; Types: full custom
 Name: "codesnap"; Description: "CodeSnap Plugin"; Types: full custom
 Name: "vscode_dup"; Description: "VS Code Duplicate Plugin"; Types: full custom

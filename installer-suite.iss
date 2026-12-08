@@ -15,6 +15,10 @@ PrivilegesRequired=lowest
 OutputBaseFilename=thonny-vscode-suite-setup
 SetupIconFile=logo.ico
 
+
+[Languages]
+Name: "en"; MessagesFile: "compiler:Default.isl"
+Name: "id"; MessagesFile: "compiler:Languages\Indonesian.isl"
 [InstallDelete]
 Type: filesandordirs; Name: "{code:GetPluginDir}\thonnycontrib\suite"
 Type: filesandordirs; Name: "{code:GetPluginDir}\thonnycontrib\autosave"
