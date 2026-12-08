@@ -1,4 +1,4 @@
-# Lana's Thonny Plugin
+# Thonny VS Code Suite
 
 A collection of VS Code-inspired and productivity plugins for the [Thonny Python IDE](https://thonny.org/).
 
@@ -19,30 +19,39 @@ A collection of VS Code-inspired and productivity plugins for the [Thonny Python
 ## Installation
 
 ### Option 1: Windows Installer (Recommended)
-1. Download the latest `lana-thonny-plugin.exe` from the [Releases](../../releases) page.
-2. Run the installer and choose **Install Semua Plugin** (Full) or **Pilih Plugin Sendiri** (Custom) to select individual plugins.
-3. Restart Thonny.
+Download from the [Releases](../../releases) page:
+- **`thonny-vscode-suite-setup.exe`** — Installs the all-in-one suite (`src/suite`).
+- **`thonny-vscode-plugins-setup.exe`** — Lets you pick individual plugins (`src/plugins`) during setup.
 
-### Option 2: Install via pip (Recommended for Developers)
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/<username>/lana-thonny-plugin.git
-   cd lana-thonny-plugin
-   ```
-2. Install with Thonny's Python or your environment:
-   ```bash
-   pip install .
-   ```
-   This will automatically install all required dependencies (`pypresence`, `tkinterdnd2`, `pyte`, `pywinpty`, `wcwidth`).
+Run the installer, follow the steps, and restart Thonny.
 
-### Option 3: Manual Installation
-1. Copy the desired plugin folders from `src/thonnycontrib/` into your Thonny plugins directory:
-   - Windows: `%APPDATA%\Thonny\plugins\`
+### Option 2: Python GUI Installer (`setup.py`)
+If you prefer not to use the `.exe` installer, you can run the built-in Python GUI installer:
+```bash
+git clone https://github.com/Lnnaaa/Thonny-Plugins.git
+cd Thonny-Plugins
+python setup.py
+```
+You can choose between **Suite (All-in-One)** or **Custom Plugins**, and it will automatically install required Python packages via `pip`.
+
+### Option 3: Install via `pip`
+```bash
+pip install .
+```
+This installs the plugins from `src/plugins` along with all required dependencies (`pypresence`, `tkinterdnd2`, `pyte`, `pywinpty`, `wcwidth`).
+
+### Option 4: Manual Installation
+1. Copy the desired plugin folders from `src/plugins/` (or `src/suite/`) into your Thonny plugins directory (`thonnycontrib/`):
+   - Windows: `%APPDATA%\Thonny\plugins\thonnycontrib\`
+   - macOS: `~/Library/Thonny/plugins/thonnycontrib/`
+   - Linux: `~/.config/Thonny/plugins/thonnycontrib/`
 2. Restart Thonny.
 
-## Building the Installer
+## Building the Installers
 
-The Windows installer is built using [Inno Setup](https://jrsoftware.org/isinfo.php) with `installer.iss` or `installer-lana-plugins.iss`.
+The Windows installers are built using [Inno Setup](https://jrsoftware.org/isinfo.php):
+- `installer.iss` → builds `Output/thonny-vscode-plugins-setup.exe`
+- `installer-suite.iss` → builds `Output/thonny-vscode-suite-setup.exe`
 
 ## License
 
