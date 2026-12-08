@@ -34,8 +34,14 @@ Type: filesandordirs; Name: "{code:GetPluginDir}\thonnycontrib\vscode_find"
 Type: filesandordirs; Name: "{code:GetPluginDir}\thonnycontrib\vscode_theme"
 
 [Files]
-; Paket gabungan Lana's Plugins (berisi semua plugin + UI Lana's Plugins)
-Source: "src\suite\*"; DestDir: "{code:GetPluginDir}\thonnycontrib\suite"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "__pycache__\*;*\__pycache__\*;*.pyc"
+; File inti suite (tanpa folder plugins duplikat)
+Source: "src\suite\*"; DestDir: "{code:GetPluginDir}\thonnycontrib\suite"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "__pycache__\*;*\__pycache__\*;*.pyc;plugins\*"
+Source: "src\suite\plugins\__init__.py"; DestDir: "{code:GetPluginDir}\thonnycontrib\suite\plugins"; Flags: ignoreversion
+
+; Ambil plugin langsung dari src\plugins\
+Source: "src\plugins\*"; DestDir: "{code:GetPluginDir}\thonnycontrib\suite\plugins"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "__pycache__\*;*\__pycache__\*;*.pyc;drag-and-drop\*;shell-vscode\*"
+Source: "src\plugins\drag-and-drop\*"; DestDir: "{code:GetPluginDir}\thonnycontrib\suite\plugins\drag_and_drop"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "__pycache__\*;*\__pycache__\*;*.pyc"
+Source: "src\plugins\shell-vscode\*"; DestDir: "{code:GetPluginDir}\thonnycontrib\suite\plugins\shell_vscode"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "__pycache__\*;*\__pycache__\*;*.pyc"; Check: IsShellSupported
 
 ; Dependensi Discord RPC
 Source: "depends\pypresence\*"; DestDir: "{code:GetPluginDir}\pypresence"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "__pycache__\*;*\__pycache__\*;*.pyc"

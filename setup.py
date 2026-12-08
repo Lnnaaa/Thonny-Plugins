@@ -84,14 +84,26 @@ def get_default_thonny_plugins_dir() -> Path:
     return Path.home() / ".config" / "Thonny" / "plugins"
 
 
-def copy_plugin_dir(src: Path, dst: Path) -> None:
+def copy_plugin_dir(src: Path, dst: Path, ignore_extra: tuple[str, ...] = ()) -> None:
     if dst.exists():
         shutil.rmtree(dst)
     shutil.copytree(
         src,
         dst,
-        ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "*.pyo"),
+        ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "*.pyo", *ignore_extra),
     )
+
+
+def copy_suite_dir(target_suite_dir: Path) -> None:
+    copy_plugin_dir(SUITE_SRC, target_suite_dir, ignore_extra=("plugins",))
+    plugins_dst = target_suite_dir / "plugins"
+    plugins_dst.mkdir(parents=True, exist_ok=True)
+    (plugins_dst / "__init__.py").touch()
+    rename_map = {"drag-and-drop": "drag_and_drop", "shell-vscode": "shell_vscode"}
+    for item in PLUGINS_SRC.iterdir():
+        if item.is_dir():
+            dest_name = rename_map.get(item.name, item.name)
+            copy_plugin_dir(item, plugins_dst / dest_name)
 
 
 class ThonnyPluginInstallerUI(tk.Tk):
@@ -257,7 +269,7 @@ class ThonnyPluginInstallerUI(tk.Tk):
                 if not SUITE_SRC.exists():
                     raise FileNotFoundError(self._t("not_found").format(SUITE_SRC))
                 self._log(f"Installing Suite -> {target_base / 'suite'}")
-                copy_plugin_dir(SUITE_SRC, target_base / "suite")
+                copy_suite_dir(target_base / "suite")
                 deps_to_install.update(ALL_DEPS)
             else:
                 selected = [name for name, var in self.plugin_vars.items() if var.get()]

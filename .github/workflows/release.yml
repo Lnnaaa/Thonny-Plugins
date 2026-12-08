@@ -34,6 +34,11 @@ jobs:
           if (-not (Test-Path $iscc)) {
             choco install innosetup -y
           }
+          $idIsl = "C:\Program Files (x86)\Inno Setup 6\Languages\Indonesian.isl"
+          if (-not (Test-Path $idIsl)) {
+            New-Item -ItemType Directory -Force -Path (Split-Path $idIsl) | Out-Null
+            Invoke-WebRequest -Uri "https://raw.githubusercontent.com/jrsoftware/issrc/main/Files/Languages/Unofficial/Indonesian.isl" -OutFile $idIsl
+          }
           & $iscc installer-plugins.iss
           & $iscc installer-suite.iss
 
