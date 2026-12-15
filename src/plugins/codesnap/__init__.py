@@ -81,8 +81,11 @@ def _resolve_target_widget(wb):
 
 
 def open_codesnap():
-    from suite.registry import is_enabled
-    if not is_enabled("codesnap"):
+    try:
+        from thonnycontrib.suite.registry import is_enabled
+    except ImportError:
+        is_enabled = None
+    if is_enabled is not None and not is_enabled("codesnap"):
         return
     wb = get_workbench()
     text_widget, title, start_line, code_text = _resolve_target_widget(wb)

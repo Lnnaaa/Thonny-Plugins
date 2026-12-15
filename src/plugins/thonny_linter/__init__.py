@@ -51,8 +51,11 @@ class RealtimeLinter:
             return
 
         text_widget.tag_remove("realtime_error", "1.0", tk.END)
-        from suite.registry import is_enabled
-        if not is_enabled("thonny_linter"):
+        try:
+            from thonnycontrib.suite.registry import is_enabled
+        except ImportError:
+            is_enabled = None
+        if is_enabled is not None and not is_enabled("thonny_linter"):
             return
         
         source_code = text_widget.get("1.0", "end-1c")

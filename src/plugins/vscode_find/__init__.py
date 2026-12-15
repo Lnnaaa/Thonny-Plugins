@@ -259,9 +259,16 @@ def _current_bar(create: bool) -> Optional[FindBar]:
     return bar
 
 
+def _is_enabled() -> bool:
+    try:
+        from thonnycontrib.suite.registry import is_enabled
+    except ImportError:
+        return True
+    return is_enabled("vscode_find")
+
+
 def _open(with_replace: bool = False):
-    from suite.registry import is_enabled
-    if not is_enabled("vscode_find"):
+    if not _is_enabled():
         return None
     bar = _current_bar(create=True)
     if bar is not None:
@@ -270,8 +277,7 @@ def _open(with_replace: bool = False):
 
 
 def _step(forward: bool):
-    from suite.registry import is_enabled
-    if not is_enabled("vscode_find"):
+    if not _is_enabled():
         return None
     bar = _current_bar(create=False)
     if bar is None or not bar.winfo_ismapped():

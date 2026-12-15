@@ -48,7 +48,7 @@ def _build_plugin_controls(parent: tk.Widget, plugin_id: str) -> None:
 
         def _reconnect():
             try:
-                from suite.plugins.discord_rpc.controller import get_controller
+                from .plugins.discord_rpc.controller import get_controller
                 ctrl = get_controller()
                 if ctrl is not None:
                     ctrl.reconnect()

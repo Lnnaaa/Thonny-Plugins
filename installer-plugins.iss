@@ -18,7 +18,7 @@ SetupIconFile=logo.ico
 
 [Languages]
 Name: "en"; MessagesFile: "compiler:Default.isl"
-Name: "id"; MessagesFile: "compiler:Languages\Indonesian.isl"
+Name: "id"; MessagesFile: "languages\Indonesian.isl"
 [InstallDelete]
 Type: filesandordirs; Name: "{code:GetPluginDir}\thonnycontrib\suite"
 Type: filesandordirs; Name: "{code:GetPluginDir}\thonnycontrib\autosave"
